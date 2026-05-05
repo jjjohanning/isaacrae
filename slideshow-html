@@ -1,0 +1,103 @@
+<!-- ============================================================
+  SQUARESPACE FULL-WIDTH SLIDESHOW
+  How to update images:
+  1. Upload your images to Squarespace (Assets → File Storage)
+  2. Copy each image URL
+  3. Replace IMAGE_URL_1 through IMAGE_URL_6 below
+  To change autoplay speed: edit the 5000 value (milliseconds)
+  ============================================================ -->
+
+<style>
+.ss-wrap{position:relative;width:100vw;margin-left:calc(-50vw + 50%);overflow:hidden;background:#111;}
+.ss-wrap::before{content:'';display:block;padding-top:56.25%;}
+.ss-inner{position:absolute;inset:0;}
+.ss-slide{position:absolute;inset:0;opacity:0;transition:opacity 0.9s ease;background-size:cover;background-position:center;background-repeat:no-repeat;}
+.ss-slide.ss-active{opacity:1;}
+.ss-nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 5% 28px;z-index:10;}
+.ss-nav-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;position:relative;width:36px;height:36px;}
+.ss-nav-btn span{color:rgba(255,255,255,0.5);font-family:'Times New Roman',Times,serif;font-size:12px;letter-spacing:1px;font-style:normal;transition:color 0.3s;position:relative;z-index:1;line-height:1;}
+.ss-nav-btn svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;}
+.ss-nav-btn svg circle{fill:none;stroke:rgba(255,255,255,0.85);stroke-width:1;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 0.4s ease;}
+.ss-nav-btn.ss-active span{color:rgba(255,255,255,1);}
+.ss-nav-btn.ss-active svg circle{stroke-dashoffset:0;}
+</style>
+
+<div class="ss-wrap" id="ss-wrap">
+  <div class="ss-inner">
+
+    <!-- Replace IMAGE_URL_1 through IMAGE_URL_6 with your image URLs -->
+    <div class="ss-slide ss-active" style="background-image:url('IMAGE_URL_1')"></div>
+    <div class="ss-slide" style="background-image:url('IMAGE_URL_2')"></div>
+    <div class="ss-slide" style="background-image:url('IMAGE_URL_3')"></div>
+    <div class="ss-slide" style="background-image:url('IMAGE_URL_4')"></div>
+    <div class="ss-slide" style="background-image:url('IMAGE_URL_5')"></div>
+    <div class="ss-slide" style="background-image:url('IMAGE_URL_6')"></div>
+
+    <nav class="ss-nav">
+      <button class="ss-nav-btn ss-active" data-ss="0" aria-label="Slide 1">
+        <span>i</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="1" aria-label="Slide 2">
+        <span>ii</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="2" aria-label="Slide 3">
+        <span>iii</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="3" aria-label="Slide 4">
+        <span>iv</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="4" aria-label="Slide 5">
+        <span>v</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="5" aria-label="Slide 6">
+        <span>vi</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+    </nav>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides = document.querySelectorAll('#ss-wrap .ss-slide');
+  var btns   = document.querySelectorAll('#ss-wrap .ss-nav-btn');
+  var cur = 0;
+  var timer;
+
+  function goTo(n){
+    slides[cur].classList.remove('ss-active');
+    btns[cur].classList.remove('ss-active');
+    cur = n;
+    slides[cur].classList.add('ss-active');
+    btns[cur].classList.add('ss-active');
+  }
+
+  function next(){
+    goTo((cur + 1) % slides.length);
+  }
+
+  function startAuto(){
+    timer = setInterval(next, 5000);
+  }
+
+  function resetAuto(){
+    clearInterval(timer);
+    startAuto();
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      goTo(+b.dataset.ss);
+      resetAuto();
+    });
+  });
+
+  startAuto();
+})();
+</script>
