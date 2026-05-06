@@ -1,0 +1,99 @@
+<!-- ============================================================
+  SQUARESPACE FULL-WIDTH SLIDESHOW — v3 (mobile responsive)
+  To update images: replace the URLs in background-image:url('...')
+  To change autoplay speed: edit the 5000 value (milliseconds)
+  To change mobile height: edit the 100vw value under @media
+  ============================================================ -->
+
+<style>
+.ss-wrap{position:relative;width:100vw;margin-left:calc(-50vw + 50%);overflow:hidden;background:#111;}
+.ss-wrap::before{content:'';display:block;padding-top:56.25%;}
+.ss-inner{position:absolute;inset:0;}
+.ss-slide{position:absolute;inset:0;opacity:0;transition:opacity 0.9s ease;background-size:cover;background-position:center;background-repeat:no-repeat;}
+.ss-slide.ss-active{opacity:1;}
+.ss-nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 5% 22px;z-index:10;}
+.ss-nav-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;position:relative;width:36px;height:36px;}
+.ss-nav-btn span{color:rgba(255,255,255,0.5);font-family:'Times New Roman',Times,serif;font-size:12px;letter-spacing:1px;font-style:normal;transition:color 0.3s;position:relative;z-index:1;line-height:1;}
+.ss-nav-btn svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;}
+.ss-nav-btn svg circle{fill:none;stroke:rgba(255,255,255,0.85);stroke-width:1;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 0.4s ease;}
+.ss-nav-btn.ss-active span{color:rgba(255,255,255,1);}
+.ss-nav-btn.ss-active svg circle{stroke-dashoffset:0;}
+
+@media (max-width: 767px){
+  .ss-wrap::before{padding-top:100vw;}
+  .ss-nav{padding:0 4% 16px;}
+  .ss-nav-btn{width:28px;height:28px;}
+  .ss-nav-btn span{font-size:10px;}
+  .ss-nav-btn svg{width:28px;height:28px;}
+}
+</style>
+
+<div class="ss-wrap" id="ss-wrap">
+  <div class="ss-inner">
+
+    <div class="ss-slide ss-active" style="background-image:url('https://images.squarespace-cdn.com/content/v1/695fb4e94b7fc25553b9d8a0/8ee250b1-2f69-44e2-b5c5-4fcd0442c19c/McCall_Banner.png?format=2500w')"></div>
+    <div class="ss-slide" style="background-image:url('https://images.squarespace-cdn.com/content/v1/695fb4e94b7fc25553b9d8a0/55a176bb-6de7-4c27-b387-aa8c4e762f97/TownHarbor_Banner.png?format=2500w')"></div>
+    <div class="ss-slide" style="background-image:url('https://images.squarespace-cdn.com/content/v1/695fb4e94b7fc25553b9d8a0/5449dac7-1e75-46b2-8eea-a0c2ab9c64e3/TownHarbor2_Banner.png?format=2500w')"></div>
+    <div class="ss-slide" style="background-image:url('https://images.squarespace-cdn.com/content/v1/695fb4e94b7fc25553b9d8a0/627e3583-8af7-4acd-985e-17b1f443b81f/Stephenson_Banner.png?format=2500w')"></div>
+    <div class="ss-slide" style="background-image:url('https://images.squarespace-cdn.com/content/v1/695fb4e94b7fc25553b9d8a0/c10c25ec-0c3b-4421-bece-e490690c4ca2/GilbertsPath_Banner.png?format=2500w')"></div>
+    <div class="ss-slide" style="background-image:url('https://images.squarespace-cdn.com/content/v1/695fb4e94b7fc25553b9d8a0/86a7f719-3605-4386-b493-54992d40a375/BayAve_Banner.png?format=2500w')"></div>
+
+    <nav class="ss-nav">
+      <button class="ss-nav-btn ss-active" data-ss="0" aria-label="Slide 1">
+        <span>i</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="1" aria-label="Slide 2">
+        <span>ii</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="2" aria-label="Slide 3">
+        <span>iii</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="3" aria-label="Slide 4">
+        <span>iv</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="4" aria-label="Slide 5">
+        <span>v</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+      <button class="ss-nav-btn" data-ss="5" aria-label="Slide 6">
+        <span>vi</span>
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg>
+      </button>
+    </nav>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides = document.querySelectorAll('#ss-wrap .ss-slide');
+  var btns   = document.querySelectorAll('#ss-wrap .ss-nav-btn');
+  var cur = 0;
+  var timer;
+
+  function goTo(n){
+    slides[cur].classList.remove('ss-active');
+    btns[cur].classList.remove('ss-active');
+    cur = n;
+    slides[cur].classList.add('ss-active');
+    btns[cur].classList.add('ss-active');
+  }
+
+  function next(){ goTo((cur + 1) % slides.length); }
+  function startAuto(){ timer = setInterval(next, 5000); }
+  function resetAuto(){ clearInterval(timer); startAuto(); }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      goTo(+b.dataset.ss);
+      resetAuto();
+    });
+  });
+
+  startAuto();
+})();
+</script>
